@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facial Harmony AI | Skin Tone Colors + Seasonal Clothing</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f0e8 0%, #e8dfd3 100%);
+            font-family: 'Poppins', 'Segoe UI', 'Inter', system-ui, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+            z-index: 1000;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, #2c241a, #c17b4c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #4a3724;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #c17b4c;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #2c241a, #c17b4c, #8b5e3c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            color: #8b7355;
+            margin-top: 0.5rem;
+        }
+
+        .upload-section {
+            background: white;
+            border-radius: 2rem;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        .upload-area {
+            border: 2px dashed #d4c5b5;
+            border-radius: 1.5rem;
+            padding: 2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: #fefaf5;
+        }
+
+        .upload-area:hover {
+            border-color: #c17b4c;
+            background: #fff8f0;
+        }
+
+        #originalImage {
+            max-width: 100%;
+            max-height: 400px;
+            width: auto;
+            height: auto;
+            border-radius: 1rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            background: #f0ebe3;
+            object-fit: contain;
+        }
+
+        .controls {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        select, button {
+            padding: 0.8rem 1.8rem;
+            border-radius: 3rem;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        select {
+            background: white;
+            border: 1px solid #e8ddd0;
+            color: #4a3724;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #c17b4c, #a86134);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-reset {
+            background: #e8ddd0;
+            color: #4a3724;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: #e8ddd0;
+            border-radius: 2px;
+            margin: 1.5rem 0 0;
+            overflow: hidden;
+            display: none;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #c17b4c, #e8a87c);
+            transition: width 0.4s;
+        }
+
+        .analysis-section {
+            background: white;
+            border-radius: 2rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+            scroll-margin-top: 80px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+
+        .analysis-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2c241a;
+            margin-bottom: 1.5rem;
+            padding-left: 1rem;
+            border-left: 4px solid #c17b4c;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+
+        .feature-card {
+            background: #fefaf5;
+            padding: 1rem;
+            border-radius: 1rem;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: scale(1.02);
+        }
+
+        .feature-label {
+            font-size: 0.7rem;
+            color: #b38b6d;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .feature-value {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #2c241a;
+            margin-top: 0.3rem;
+        }
+
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .color-card {
+            background: #fefaf5;
+            border-radius: 1rem;
+            padding: 1rem;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .color-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .color-header {
+            font-size: 0.9rem;
+            font-weight: 700;
+            padding: 0.5rem;
+            border-radius: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .best-header { background: #2d6a4f20; color: #2d6a4f; }
+        .good-header { background: #e0a80020; color: #856404; }
+        .avoid-header { background: #c0392b20; color: #c0392b; }
+
+        .color-items {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .color-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: white;
+            padding: 0.5rem;
+            border-radius: 2rem;
+        }
+
+        .color-swatch {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .color-info {
+            text-align: left;
+        }
+
+        .color-name {
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .color-reason {
+            font-size: 0.65rem;
+            color: #8b7355;
+        }
+
+        .rec-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 700px) {
+            .rec-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (min-width: 1000px) {
+            .rec-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .rec-card {
+            background: #fefaf5;
+            border-radius: 1.2rem;
+            padding: 1rem;
+            text-align: center;
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .rec-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .rec-image-vertical {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 1rem;
+            background: #e8ddd0;
+            flex-shrink: 0;
+        }
+
+        .rec-image-square {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 1rem;
+            background: #e8ddd0;
+            flex-shrink: 0;
+        }
+
+        .rec-name {
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-top: 0.8rem;
+            color: #2c241a;
+        }
+
+        .rec-desc {
+            font-size: 0.7rem;
+            color: #8b7355;
+            margin-top: 0.3rem;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        @media (max-width: 600px) {
+            .tips-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .tip-card {
+            background: #fefaf5;
+            padding: 1rem;
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            transition: transform 0.3s;
+        }
+
+        .tip-card:hover {
+            transform: translateX(5px);
+        }
+
+        .tip-icon {
+            font-size: 1.5rem;
+        }
+
+        .tip-text {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #4a3724;
+        }
+
+        .footer {
+            background: #2c241a;
+            color: #d4c5b5;
+            padding: 2rem;
+            text-align: center;
+            border-radius: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .footer p {
+            margin: 0.3rem 0;
+            font-size: 0.8rem;
+        }
+
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            display: none;
+        }
+
+        .loading-spinner {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            text-align: center;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #e8ddd0;
+            border-top-color: #c17b4c;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 700px) {
+            .container { padding: 1rem; }
+            .features-grid { grid-template-columns: repeat(2, 1fr); }
+            .color-grid { grid-template-columns: 1fr; }
+            .navbar { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo"><h1>FACIAL HARMONY AI</h1></div>
+        <div class="nav-links">
+            <a href="#upload">Upload</a>
+            <a href="#analysis">Analysis</a>
+            <a href="#colors">Colors</a>
+            <a href="#hairstyle">Hairstyle</a>
+            <a href="#glasses">Glasses</a>
+            <a href="#clothing">Clothing</a>
+            <a href="#tips">Tips</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="hero">
+            <h1>FACIAL HARMONY AI</h1>
+            <p>Skin Tone Based Colors | Seasonal Clothing | Complete Style Intelligence</p>
+        </div>
+
+        <div class="upload-section" id="upload">
+            <div class="upload-area" id="uploadZone">
+                <div style="font-size: 3rem;">📸</div>
+                <p style="font-weight: 600;">Click to upload your photo</p>
+                <p style="font-size: 0.8rem; color: #8b7355;">Face clearly visible • Natural lighting for best results</p>
+                <input type="file" id="imageInput" accept="image/*" style="display: none;">
+            </div>
+            <div class="original-image-container" id="previewArea" style="display: none;">
+                <img id="originalImage" alt="Your Photo">
+                <div class="controls">
+                    <button class="btn-reset" id="uploadNewBtn">Upload New Image</button>
+                </div>
+            </div>
+            <div class="controls">
+                <select id="seasonSelect">
+                    <option value="Spring">🌸 Spring Season</option>
+                    <option value="Summer">☀️ Summer Season</option>
+                    <option value="Autumn">🍂 Autumn Season</option>
+                    <option value="Winter">❄️ Winter Season</option>
+                </select>
+                <select id="genderSelect">
+                    <option value="female">👩 Female</option>
+                    <option value="male">👨 Male</option>
+                </select>
+                <button class="btn-primary" id="analyzeBtn">✨ Analyze My Face ✨</button>
+            </div>
+            <div class="progress-bar" id="progressBar"><div class="progress-fill"></div></div>
+        </div>
+
+        <div id="resultsArea" style="display: none;">
+            <div class="analysis-section" id="analysis">
+                <div class="section-title">🔬 FACIAL ANALYSIS</div>
+                <div class="features-grid" id="facialFeatures"></div>
+            </div>
+
+            <div class="analysis-section" id="colors">
+                <div class="section-title">🎨 COLOR RECOMMENDATIONS</div>
+                <div class="color-grid" id="colorRecommendations"></div>
+                <p style="text-align: center; font-size: 0.7rem; color: #b38b6d; margin-top: 1rem;">Based on your precise skin tone analysis</p>
+            </div>
+
+            <div class="analysis-section" id="hairstyle">
+                <div class="section-title">💇 HAIRSTYLE RECOMMENDATIONS</div>
+                <div class="rec-grid" id="hairstyleList"></div>
+                <p style="text-align: center; font-size: 0.7rem; color: #b38b6d; margin-top: 1rem;">Based on your face shape & gender</p>
+            </div>
+
+            <div class="analysis-section" id="glasses">
+                <div class="section-title">👓 GLASSES RECOMMENDATIONS</div>
+                <div class="rec-grid" id="glassesList"></div>
+                <p style="text-align: center; font-size: 0.7rem; color: #b38b6d; margin-top: 1rem;">Based on your face shape</p>
+            </div>
+
+            <div class="analysis-section" id="clothing">
+                <div class="section-title">👔 CLOTHING RECOMMENDATIONS</div>
+                <div class="rec-grid" id="clothingList"></div>
+                <p style="text-align: center; font-size: 0.7rem; color: #b38b6d; margin-top: 1rem;">Based on your selected season</p>
+            </div>
+
+            <div class="analysis-section" id="tips">
+                <div class="section-title">✨ <span id="tipsTitle">BEAUTY TIPS</span></div>
+                <div class="tips-grid" id="tipsList"></div>
+            </div>
+
+            <div style="text-align: center; margin: 2rem 0;">
+                <button class="btn-primary" id="downloadBtn" style="padding: 1rem 2.5rem; font-size: 1rem;">📥 Download Report (PDF)</button>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>FACIAL HARMONY AI</p>
+            <p>Skin Tone Colors + Seasonal Clothing | Complete Style Intelligence</p>
+            <p>Powered by Computer Vision & Color Science | © 2024</p>
+        </div>
+    </div>
+
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Analyzing your facial features and skin tone...</p>
+        </div>
+    </div>
+
+    <script>
+        // ========== IMAGE PATH MAPPING ==========
+        const imagePaths = {
+            glasses: {
+                'Wayfarer': 'images/glasses/wayfarer.jpg',
+                'Aviator': 'images/glasses/aviator.jpg',
+                'Round': 'images/glasses/round.jpg',
+                'Cat-Eye': 'images/glasses/cat-eye.jpg',
+                'Rectangle': 'images/glasses/rectangle.jpg',
+                'Square': 'images/glasses/square.jpg',
+                'Oversized': 'images/glasses/oversized.jpg',
+                'Clubmaster': 'images/glasses/clubmaster.jpg',
+                'Oval': 'images/glasses/oval.jpg',
+                'Rimless': 'images/glasses/rimless.jpg'
+            },
+            hairstyle: {
+                'Long Layers': 'images/hairstyle/female/long-layers.jpg',
+                'Pixie Cut': 'images/hairstyle/female/pixie-cut.jpg',
+                'Blunt Bob': 'images/hairstyle/female/blunt-bob.jpg',
+                'Textured Waves': 'images/hairstyle/female/textured-waves.jpg',
+                'High Ponytail': 'images/hairstyle/female/high-ponytail.jpg',
+                'Asymmetrical Bob': 'images/hairstyle/female/asymmetrical-bob.jpg',
+                'Textured Crop': 'images/hairstyle/male/textured-crop.jpg',
+                'Side Part': 'images/hairstyle/male/side-part.jpg',
+                'Pompadour': 'images/hairstyle/male/pompadour.jpg',
+                'Buzz Cut': 'images/hairstyle/male/buzz-cut.jpg',
+                'High Fade': 'images/hairstyle/male/high-fade.jpg',
+                'Quiff': 'images/hairstyle/male/quiff.jpg',
+                'Side Swept Bangs': 'images/hairstyle/female/side-swept.jpg',
+                'Chin-Length Bob': 'images/hairstyle/female/bob.jpg',
+                'Side Bangs': 'images/hairstyle/female/side-bangs.jpg',
+		'Soft Waves': 'images/hairstyle/female/soft-waves.jpg'
+            },
+            clothing: {
+                'Floral Print Dresses': 'images/clothes/female/spring/floral-dress.jpg',
+                'Linen Blouses': 'images/clothes/female/spring/linen-blouse.jpg',
+                'Pastel Cardigans': 'images/clothes/female/spring/pastel-cardigan.jpg',
+                'Lightweight Scarves': 'images/clothes/female/spring/lightweight-scarf.jpg',
+                'Cropped Trousers': 'images/clothes/female/spring/cropped-trousers.jpg',
+                'Silk Tops': 'images/clothes/female/spring/silk-top.jpg',
+                'Cotton Sundresses': 'images/clothes/female/summer/cotton-sundress.jpg',
+                'Linen Co-ord Sets': 'images/clothes/female/summer/linen-coord.jpg',
+                'Breathable T-Shirts': 'images/clothes/female/summer/breathable-tshirt.jpg',
+                'Maxi Dresses': 'images/clothes/female/summer/maxi-dress.jpg',
+                'Light Cardigans': 'images/clothes/female/summer/light-cardigan.jpg',
+                'Beach Cover-ups': 'images/clothes/female/summer/beach-coverup.jpg',
+                'Wool Sweaters': 'images/clothes/female/autumn/wool-sweater.jpg',
+                'Leather Jackets': 'images/clothes/female/autumn/leather-jacket.jpg',
+                'Plaid Skirts': 'images/clothes/female/autumn/plaid-skirt.jpg',
+                'Knit Cardigans': 'images/clothes/female/autumn/knit-cardigan.jpg',
+                'Corduroy Pants': 'images/clothes/female/autumn/corduroy-pants.jpg',
+                'Turtleneck Tops': 'images/clothes/female/autumn/turtleneck-top.jpg',
+                'Cashmere Sweaters': 'images/clothes/female/winter/cashmere-sweater.jpg',
+                'Wool Coats': 'images/clothes/female/winter/wool-coat.jpg',
+                'Turtleneck Dresses': 'images/clothes/female/winter/turtleneck-dress.jpg',
+                'Faux Fur Jackets': 'images/clothes/female/winter/faux-fur-jacket.jpg',
+                'Knit Scarves': 'images/clothes/female/winter/knit-scarf.jpg',
+                'Wool Trousers': 'images/clothes/female/winter/wool-trousers.jpg',
+                'Linen Button-Down Shirts': 'images/clothes/male/spring/linen-shirt.jpg',
+                'Pastel Polo Shirts': 'images/clothes/male/spring/pastel-polo.jpg',
+                'Light Cotton Blazers': 'images/clothes/male/spring/cotton-blazer.jpg',
+                'Chino Pants': 'images/clothes/male/spring/chino-pants.jpg',
+                'Cotton Sweaters': 'images/clothes/male/spring/cotton-sweater.jpg',
+                'Light Bomber Jackets': 'images/clothes/male/spring/bomber-jacket.jpg',
+                'Cotton Polo Shirts': 'images/clothes/male/summer/cotton-polo.jpg',
+                'Linen Short Sleeve Shirts': 'images/clothes/male/summer/linen-short-sleeve.jpg',
+                'Bermuda Shorts': 'images/clothes/male/summer/bermuda-shorts.jpg',
+                'Lightweight Trousers': 'images/clothes/male/summer/lightweight-trousers.jpg',
+                'Breathable Henleys': 'images/clothes/male/summer/breathable-henley.jpg',
+                'Summer Weight Jackets': 'images/clothes/male/summer/summer-jacket.jpg',
+                'Wool Crewneck Sweaters': 'images/clothes/male/autumn/wool-crewneck.jpg',
+                'Leather Jackets': 'images/clothes/male/autumn/leather-jacket-m.jpg',
+                'Flannel Button-Downs': 'images/clothes/male/autumn/flannel-shirt.jpg',
+                'Corduroy Pants': 'images/clothes/male/autumn/corduroy-pants-m.jpg',
+                'Turtleneck Sweaters': 'images/clothes/male/autumn/turtleneck-sweater.jpg',
+                'Classic Blazers': 'images/clothes/male/autumn/classic-blazer.jpg',
+                'Wool Overcoats': 'images/clothes/male/winter/wool-overcoat.jpg',
+                'Cashmere Sweaters': 'images/clothes/male/winter/cashmere-sweater-m.jpg',
+                'Turtleneck Knits': 'images/clothes/male/winter/turtleneck-knit.jpg',
+                'Heavy Blazers': 'images/clothes/male/winter/heavy-blazer.jpg',
+                'Wool Scarves': 'images/clothes/male/winter/wool-scarf.jpg',
+                'Thermal Layer Shirts': 'images/clothes/male/winter/thermal-shirt.jpg'
+            }
+        };
+
+        // ========== FACE VALIDATION FUNCTION (NEW) ==========
+        function isRealFace(imgElement) {
+            return new Promise((resolve) => {
+                const canvas = document.createElement('canvas');
+                const ctx = canvas.getContext('2d');
+                canvas.width = imgElement.width;
+                canvas.height = imgElement.height;
+                ctx.drawImage(imgElement, 0, 0);
+                
+                function isSkinColor(r, g, b) {
+                    return (r > 60 && g > 40 && b > 40 && 
+                            r > g - 30 && r > b - 30 &&
+                            Math.abs(r - g) < 70 && Math.abs(r - b) < 80);
+                }
+                
+                let skinPixelsCount = 0;
+                let totalPixelsSampled = 0;
+                
+                const sampleRegions = [
+                    { x: canvas.width * 0.4, y: canvas.height * 0.35, w: 20, h: 20 },
+                    { x: canvas.width * 0.5, y: canvas.height * 0.38, w: 20, h: 20 },
+                    { x: canvas.width * 0.6, y: canvas.height * 0.35, w: 20, h: 20 },
+                    { x: canvas.width * 0.45, y: canvas.height * 0.45, w: 20, h: 20 },
+                    { x: canvas.width * 0.55, y: canvas.height * 0.45, w: 20, h: 20 },
+                    { x: canvas.width * 0.5, y: canvas.height * 0.32, w: 20, h: 20 }
+                ];
+                
+                for (const region of sampleRegions) {
+                    const pixel = ctx.getImageData(Math.floor(region.x), Math.floor(region.y), region.w, region.h).data;
+                    for (let i = 0; i < pixel.length; i += 4) {
+                        if (isSkinColor(pixel[i], pixel[i+1], pixel[i+2])) {
+                            skinPixelsCount++;
+                        }
+                        totalPixelsSampled++;
+                    }
+                }
+                
+                const skinPercentage = (skinPixelsCount / totalPixelsSampled) * 100;
+                const isValid = skinPercentage > 12;
+                
+                resolve({ isValid, skinPercentage });
+            });
+        }
+
+        // ========== 12-LEVEL SKIN TONE DETECTION ==========
+        function detectPreciseSkinTone(imgElement) {
+            return new Promise(async (resolve) => {
+                // First validate if there's a face
+                const validation = await isRealFace(imgElement);
+                
+                if (!validation.isValid) {
+                    resolve({
+                        category: 'No Face Detected',
+                        description: 'Please upload a clear face photo',
+                        undertone: 'Unknown',
+                        luminance: 0
+                    });
+                    return;
+                }
+                
+                const canvas = document.createElement('canvas');
+                const ctx = canvas.getContext('2d');
+                canvas.width = imgElement.width;
+                canvas.height = imgElement.height;
+                ctx.drawImage(imgElement, 0, 0);
+                
+                const samplePoints = [
+                    { x: canvas.width * 0.4, y: canvas.height * 0.35 },
+                    { x: canvas.width * 0.5, y: canvas.height * 0.38 },
+                    { x: canvas.width * 0.6, y: canvas.height * 0.35 },
+                    { x: canvas.width * 0.45, y: canvas.height * 0.45 },
+                    { x: canvas.width * 0.55, y: canvas.height * 0.45 },
+                    { x: canvas.width * 0.5, y: canvas.height * 0.32 },
+                    { x: canvas.width * 0.35, y: canvas.height * 0.4 },
+                    { x: canvas.width * 0.65, y: canvas.height * 0.4 }
+                ];
+                
+                let totalR = 0, totalG = 0, totalB = 0, count = 0;
+                
+                for (const point of samplePoints) {
+                    const pixel = ctx.getImageData(Math.floor(point.x), Math.floor(point.y), 3, 3).data;
+                    for (let i = 0; i < pixel.length; i += 4) {
+                        totalR += pixel[i];
+                        totalG += pixel[i+1];
+                        totalB += pixel[i+2];
+                        count++;
+                    }
+                }
+                
+                const avgR = totalR / count;
+                const avgG = totalG / count;
+                const avgB = totalB / count;
+                
+                const luminance = (avgR * 0.299 + avgG * 0.587 + avgB * 0.114);
+                const undertoneValue = (avgR - avgB) / 255;
+                let undertone = '';
+                if (undertoneValue > 0.08) undertone = 'Warm (Golden/Yellow)';
+                else if (undertoneValue < -0.05) undertone = 'Cool (Pink/Blue)';
+                else undertone = 'Neutral (Balanced)';
+                
+                let skinToneCategory = '';
+                let skinToneDescription = '';
+                
+                if (luminance > 210 && undertoneValue < 0) {
+                    skinToneCategory = 'Porcelain';
+                    skinToneDescription = 'Very fair with cool pink undertones';
+                }
+                else if (luminance > 200 && undertoneValue >= -0.03 && undertoneValue <= 0.05) {
+                    skinToneCategory = 'Ivory';
+                    skinToneDescription = 'Fair with neutral balanced undertones';
+                }
+                else if (luminance > 195 && undertoneValue > 0.05) {
+                    skinToneCategory = 'Alabaster';
+                    skinToneDescription = 'Fair with warm golden undertones';
+                }
+                else if (luminance > 180 && undertoneValue < 0) {
+                    skinToneCategory = 'Cream';
+                    skinToneDescription = 'Light with cool rosy undertones';
+                }
+                else if (luminance > 170 && undertoneValue >= -0.03 && undertoneValue <= 0.05) {
+                    skinToneCategory = 'Beige';
+                    skinToneDescription = 'Light with neutral balanced undertones';
+                }
+                else if (luminance > 155 && undertoneValue > 0.06) {
+                    skinToneCategory = 'Sand';
+                    skinToneDescription = 'Light-medium with warm golden undertones';
+                }
+                else if (luminance > 135 && undertoneValue > 0.08) {
+                    skinToneCategory = 'Honey';
+                    skinToneDescription = 'Medium with rich golden undertones';
+                }
+                else if (luminance > 120 && undertoneValue >= -0.03 && undertoneValue <= 0.05) {
+                    skinToneCategory = 'Tan';
+                    skinToneDescription = 'Medium with neutral balanced undertones';
+                }
+                else if (luminance > 100 && undertoneValue > 0.06) {
+                    skinToneCategory = 'Caramel';
+                    skinToneDescription = 'Tan with warm caramel undertones';
+                }
+                else if (luminance > 85 && undertoneValue >= -0.02 && undertoneValue <= 0.06) {
+                    skinToneCategory = 'Amber';
+                    skinToneDescription = 'Olive with neutral greenish undertones';
+                }
+                else if (luminance > 65 && undertoneValue > 0.05) {
+                    skinToneCategory = 'Espresso';
+                    skinToneDescription = 'Deep with rich warm undertones';
+                }
+                else {
+                    skinToneCategory = 'Ebony';
+                    skinToneDescription = 'Deep with cool blue undertones';
+                }
+                
+                resolve({
+                    category: skinToneCategory,
+                    description: skinToneDescription,
+                    undertone: undertone,
+                    luminance: luminance
+                });
+            });
+        }
+
+        // ========== FACE SHAPE DETECTION WITH VALIDATION ==========
+        function detectFaceShape(imgElement) {
+            return new Promise(async (resolve) => {
+                // First validate if there's a face
+                const validation = await isRealFace(imgElement);
+                
+                if (!validation.isValid) {
+                    resolve('No Face Detected');
+                    return;
+                }
+                
+                const canvas = document.createElement('canvas');
+                const ctx = canvas.getContext('2d');
+                canvas.width = imgElement.width;
+                canvas.height = imgElement.height;
+                ctx.drawImage(imgElement, 0, 0);
+                
+                function isSkinColor(r, g, b) {
+                    return (r > 50 && g > 35 && b > 35 && 
+                            r > g - 30 && r > b - 30 &&
+                            Math.abs(r - g) < 70 && Math.abs(r - b) < 80);
+                }
+                
+                let top = 0, bottom = 0, left = 0, right = 0;
+                let topFound = false, bottomFound = false;
+                
+                for (let y = 10; y < canvas.height; y += 10) {
+                    let skinPixels = 0;
+                    for (let x = Math.floor(canvas.width * 0.3); x < Math.floor(canvas.width * 0.7); x += 10) {
+                        const pixel = ctx.getImageData(x, y, 1, 1).data;
+                        if (isSkinColor(pixel[0], pixel[1], pixel[2])) skinPixels++;
+                    }
+                    if (skinPixels > 5 && !topFound) { top = y; topFound = true; break; }
+                }
+                
+                for (let y = canvas.height - 10; y > top; y -= 10) {
+                    let skinPixels = 0;
+                    for (let x = Math.floor(canvas.width * 0.3); x < Math.floor(canvas.width * 0.7); x += 10) {
+                        const pixel = ctx.getImageData(x, y, 1, 1).data;
+                        if (isSkinColor(pixel[0], pixel[1], pixel[2])) skinPixels++;
+                    }
+                    if (skinPixels > 5 && !bottomFound) { bottom = y; bottomFound = true; break; }
+                }
+                
+                if (!topFound || !bottomFound || top === 0 || bottom === 0) {
+                    resolve('No Face Detected');
+                    return;
+                }
+                
+                const faceHeight = bottom - top;
+                const centerY = top + (faceHeight / 2);
+                
+                for (let x = Math.floor(canvas.width * 0.3); x > 10; x -= 5) {
+                    const pixel = ctx.getImageData(x, Math.floor(centerY), 1, 1).data;
+                    if (isSkinColor(pixel[0], pixel[1], pixel[2])) { left = x; break; }
+                }
+                
+                for (let x = Math.floor(canvas.width * 0.7); x < canvas.width - 10; x += 5) {
+                    const pixel = ctx.getImageData(x, Math.floor(centerY), 1, 1).data;
+                    if (isSkinColor(pixel[0], pixel[1], pixel[2])) { right = x; break; }
+                }
+                
+                if (left === 0 || right === 0) {
+                    resolve('No Face Detected');
+                    return;
+                }
+                
+                const faceWidth = right - left;
+                const widthToHeight = faceWidth / faceHeight;
+                
+                const foreheadY = top + (faceHeight * 0.2);
+                let foreheadLeft = left, foreheadRight = right;
+                
+                for (let x = Math.floor((left + right) / 2); x > left; x -= 5) {
+                    const pixel = ctx.getImageData(x, Math.floor(foreheadY), 1, 1).data;
+                    if (!isSkinColor(pixel[0], pixel[1], pixel[2])) { foreheadLeft = x; break; }
+                }
+                for (let x = Math.floor((left + right) / 2); x < right; x += 5) {
+                    const pixel = ctx.getImageData(x, Math.floor(foreheadY), 1, 1).data;
+                    if (!isSkinColor(pixel[0], pixel[1], pixel[2])) { foreheadRight = x; break; }
+                }
+                const foreheadWidth = foreheadRight - foreheadLeft;
+                const foreheadRatio = foreheadWidth / faceWidth;
+                
+                const jawY = top + (faceHeight * 0.8);
+                let jawLeft = left, jawRight = right;
+                for (let x = Math.floor((left + right) / 2); x > left; x -= 5) {
+                    const pixel = ctx.getImageData(x, Math.floor(jawY), 1, 1).data;
+                    if (!isSkinColor(pixel[0], pixel[1], pixel[2])) { jawLeft = x; break; }
+                }
+                for (let x = Math.floor((left + right) / 2); x < right; x += 5) {
+                    const pixel = ctx.getImageData(x, Math.floor(jawY), 1, 1).data;
+                    if (!isSkinColor(pixel[0], pixel[1], pixel[2])) { jawRight = x; break; }
+                }
+                const jawWidth = jawRight - jawLeft;
+                const jawRatio = jawWidth / faceWidth;
+                
+                const chinY = top + (faceHeight * 0.95);
+                let chinWidth = 0;
+                const centerX = (left + right) / 2;
+                for (let x = Math.floor(centerX); x < right; x += 3) {
+                    const pixel = ctx.getImageData(x, Math.floor(chinY), 1, 1).data;
+                    if (!isSkinColor(pixel[0], pixel[1], pixel[2])) {
+                        chinWidth = (x - centerX) * 2;
+                        break;
+                    }
+                }
+                const chinRatio = chinWidth / faceWidth;
+                
+                let faceShape = '';
+                
+                if (widthToHeight >= 0.95 && widthToHeight <= 1.10 && jawRatio > 0.82) faceShape = 'Round';
+                else if (foreheadRatio > 0.75 && chinRatio < 0.65) faceShape = 'Heart';
+                else if (widthToHeight >= 0.90 && widthToHeight <= 1.05 && jawRatio > 0.80 && Math.abs(foreheadRatio - jawRatio) < 0.12) faceShape = 'Square';
+                else if (widthToHeight < 0.88) faceShape = 'Oblong';
+                else if (widthToHeight > 0.85 && widthToHeight < 1.05 && foreheadRatio > 0.68 && jawRatio > 0.62) faceShape = 'Oval';
+                else if (foreheadRatio < 0.68 && jawRatio < 0.68 && widthToHeight > 0.90 && widthToHeight < 1.08) faceShape = 'Diamond';
+                else {
+                    if (widthToHeight > 1.05) faceShape = 'Square';
+                    else if (widthToHeight < 0.85) faceShape = 'Oblong';
+                    else if (jawRatio > 0.85) faceShape = 'Round';
+                    else if (chinRatio < 0.65) faceShape = 'Heart';
+                    else faceShape = 'Oval';
+                }
+                
+                resolve(faceShape);
+            });
+        }
+
+        function detectHairColor(imgElement) {
+            return new Promise(async (resolve) => {
+                const validation = await isRealFace(imgElement);
+                
+                if (!validation.isValid) {
+                    resolve('Unable to detect');
+                    return;
+                }
+                
+                const canvas = document.createElement('canvas');
+                const ctx = canvas.getContext('2d');
+                canvas.width = imgElement.width;
+                canvas.height = imgElement.height;
+                ctx.drawImage(imgElement, 0, 0);
+                const x = Math.floor(canvas.width / 2);
+                const y = Math.floor(canvas.height * 0.12);
+                const pixel = ctx.getImageData(x, y, 30, 30).data;
+                let lum = 0, count = 0;
+                for (let i = 0; i < pixel.length; i += 4) {
+                    lum += (pixel[i] * 0.299 + pixel[i+1] * 0.587 + pixel[i+2] * 0.114);
+                    count++;
+                }
+                const avgLum = lum / count;
+                if (avgLum < 60) resolve('Black');
+                else if (avgLum < 100) resolve('Dark Brown');
+                else if (avgLum < 150) resolve('Brown');
+                else resolve('Light Brown / Blonde');
+            });
+        }
+
+        // ========== COLOR DATABASE (same as before) ==========
+        const colorDatabase = {
+            'Porcelain': {
+                best: [
+                    { name: 'Soft Pink', hex: '#FBC4C4', reason: 'Enhances porcelain skin\'s natural pinkness' },
+                    { name: 'Lavender', hex: '#B2A4D4', reason: 'Creates soft, elegant contrast' },
+                    { name: 'Powder Blue', hex: '#B0E0E6', reason: 'Complements cool undertones beautifully' },
+                    { name: 'Mint Cream', hex: '#F5FFFA', reason: 'Fresh and light, never overpowering' },
+                    { name: 'Rose Quartz', hex: '#F7CAC9', reason: 'Soft warmth without clashing' }
+                ],
+                good: [
+                    { name: 'Dusty Rose', hex: '#C9A9A6', reason: 'Muted elegance for fair skin' },
+                    { name: 'Lilac', hex: '#C8A2C8', reason: 'Soft purple accent' },
+                    { name: 'Misty Rose', hex: '#FFE4E1', reason: 'Subtle warmth' }
+                ],
+                avoid: [
+                    { name: 'Black', hex: '#000000', reason: 'Too harsh for porcelain skin' },
+                    { name: 'Neon Orange', hex: '#FF6600', reason: 'Overwhelms delicate complexion' },
+                    { name: 'Dark Brown', hex: '#654321', reason: 'Creates muddy appearance' }
+                ]
+            },
+            'Ivory': {
+                best: [
+                    { name: 'Warm Beige', hex: '#F5DEB3', reason: 'Complements neutral undertones' },
+                    { name: 'Soft Coral', hex: '#F88379', reason: 'Adds healthy warmth' },
+                    { name: 'Sage Green', hex: '#9CAF88', reason: 'Natural, earthy elegance' },
+                    { name: 'Light Peach', hex: '#FFDAB9', reason: 'Soft, fresh glow' },
+                    { name: 'Dusty Blue', hex: '#6C8B9F', reason: 'Cool, sophisticated contrast' }
+                ],
+                good: [
+                    { name: 'Mauve', hex: '#B784A7', reason: 'Soft, refined tone' },
+                    { name: 'Warm Taupe', hex: '#A58E7A', reason: 'Neutral base' },
+                    { name: 'Buttercream', hex: '#FFF2D0', reason: 'Soft neutral' }
+                ],
+                avoid: [
+                    { name: 'Bright White', hex: '#FFFFFF', reason: 'Washes out ivory skin' },
+                    { name: 'Neon Green', hex: '#39FF14', reason: 'Overwhelming' },
+                    { name: 'Dark Purple', hex: '#4B0082', reason: 'Too harsh' }
+                ]
+            },
+            'Alabaster': {
+                best: [
+                    { name: 'Champagne', hex: '#F7E7CE', reason: 'Enhances golden undertones' },
+                    { name: 'Peach', hex: '#FFCBA4', reason: 'Warm, fresh radiance' },
+                    { name: 'Light Coral', hex: '#F08080', reason: 'Healthy warmth' },
+                    { name: 'Golden Beige', hex: '#F5E1B5', reason: 'Enhances natural golden glow' },
+                    { name: 'Apricot', hex: '#FBCEB1', reason: 'Soft, warm accent' }
+                ],
+                good: [
+                    { name: 'Salmon', hex: '#FA8072', reason: 'Gentle warmth' },
+                    { name: 'Wheat', hex: '#F5DEB3', reason: 'Earthy tone' },
+                    { name: 'Khaki', hex: '#F0E68C', reason: 'Neutral warmth' }
+                ],
+                avoid: [
+                    { name: 'Black', hex: '#000000', reason: 'Too stark' },
+                    { name: 'Navy', hex: '#000080', reason: 'Overpowers warmth' },
+                    { name: 'Cool Grey', hex: '#808080', reason: 'Dulls radiance' }
+                ]
+            },
+            'Cream': {
+                best: [
+                    { name: 'Dusty Rose', hex: '#C9A9A6', reason: 'Soft, romantic elegance' },
+                    { name: 'Lavender', hex: '#B2A4D4', reason: 'Gentle cool contrast' },
+                    { name: 'Mauve', hex: '#B784A7', reason: 'Refined softness' },
+                    { name: 'Powder Blue', hex: '#B0E0E6', reason: 'Cool and calming' },
+                    { name: 'Soft Blush', hex: '#FBC4C4', reason: 'Delicate warmth' }
+                ],
+                good: [
+                    { name: 'Lilac', hex: '#C8A2C8', reason: 'Soft purple' },
+                    { name: 'Rose Taupe', hex: '#905D5D', reason: 'Muted depth' },
+                    { name: 'Misty Rose', hex: '#FFE4E1', reason: 'Soft neutral' }
+                ],
+                avoid: [
+                    { name: 'Orange', hex: '#FF6600', reason: 'Too harsh' },
+                    { name: 'Neon Yellow', hex: '#FFFF00', reason: 'Overwhelms' },
+                    { name: 'Black', hex: '#000000', reason: 'Too stark' }
+                ]
+            },
+            'Beige': {
+                best: [
+                    { name: 'Warm Camel', hex: '#D4A373', reason: 'Enhances natural warmth' },
+                    { name: 'Soft Terracotta', hex: '#E07A5F', reason: 'Healthy, earthy glow' },
+                    { name: 'Olive Green', hex: '#556B2F', reason: 'Natural, sophisticated' },
+                    { name: 'Golden Yellow', hex: '#FFDF00', reason: 'Sunny brightness' },
+                    { name: 'Warm Green', hex: '#98FB98', reason: 'Fresh and lively' }
+                ],
+                good: [
+                    { name: 'Light Salmon', hex: '#FFA07A', reason: 'Soft warm accent' },
+                    { name: 'Olive Drab', hex: '#6B8E23', reason: 'Natural accent' },
+                    { name: 'Light Goldenrod', hex: '#FAFAD2', reason: 'Soft neutral' }
+                ],
+                avoid: [
+                    { name: 'Black', hex: '#000000', reason: 'Overpowers' },
+                    { name: 'Charcoal', hex: '#36454F', reason: 'Too dark' },
+                    { name: 'Muted Grey', hex: '#808080', reason: 'Dulls natural radiance' }
+                ]
+            },
+            'Sand': {
+                best: [
+                    { name: 'Coral', hex: '#FF7F50', reason: 'Vibrant, warm energy' },
+                    { name: 'Turquoise', hex: '#40E0D0', reason: 'Striking, fresh contrast' },
+                    { name: 'Peach', hex: '#FFCBA4', reason: 'Soft, natural warmth' },
+                    { name: 'Terracotta', hex: '#E2725B', reason: 'Earthy elegance' },
+                    { name: 'Amber', hex: '#FFBF00', reason: 'Golden warmth' }
+                ],
+                good: [
+                    { name: 'Salmon', hex: '#FA8072', reason: 'Gentle warmth' },
+                    { name: 'Warm Taupe', hex: '#A58E7A', reason: 'Neutral base' },
+                    { name: 'Sage', hex: '#9CAF88', reason: 'Natural softness' }
+                ],
+                avoid: [
+                    { name: 'Neon', hex: '#FF00FF', reason: 'Overwhelms' },
+                    { name: 'Ice Blue', hex: '#9FE2FF', reason: 'Too cool' },
+                    { name: 'Pastel Pink', hex: '#FFD1DC', reason: 'Washes out' }
+                ]
+            },
+            'Honey': {
+                best: [
+                    { name: 'Burnt Orange', hex: '#CC5500', reason: 'Rich, warm depth' },
+                    { name: 'Olive Green', hex: '#556B2F', reason: 'Natural, earthy tone' },
+                    { name: 'Mustard', hex: '#E1AD01', reason: 'Golden warmth' },
+                    { name: 'Rust', hex: '#B7410E', reason: 'Deep, rich accent' },
+                    { name: 'Gold', hex: '#D4AF37', reason: 'Luminous warmth' }
+                ],
+                good: [
+                    { name: 'Deep Teal', hex: '#014D4E', reason: 'Elegant contrast' },
+                    { name: 'Chocolate Brown', hex: '#7B3F00', reason: 'Natural depth' },
+                    { name: 'Camel', hex: '#C19A6B', reason: 'Warm neutral' }
+                ],
+                avoid: [
+                    { name: 'Pastel Pink', hex: '#FFD1DC', reason: 'Washes out warmth' },
+                    { name: 'Neon Green', hex: '#39FF14', reason: 'Overpowers' },
+                    { name: 'Ice Blue', hex: '#9FE2FF', reason: 'Too cool' }
+                ]
+            },
+            'Tan': {
+                best: [
+                    { name: 'Rust', hex: '#B7410E', reason: 'Deep, earthy warmth' },
+                    { name: 'Gold', hex: '#D4AF37', reason: 'Radiant glow' },
+                    { name: 'Olive Green', hex: '#556B2F', reason: 'Natural earth tone' },
+                    { name: 'Burgundy', hex: '#800020', reason: 'Rich elegance' },
+                    { name: 'Emerald', hex: '#50C878', reason: 'Vibrant jewel tone' }
+                ],
+                good: [
+                    { name: 'Deep Teal', hex: '#014D4E', reason: 'Elegant contrast' },
+                    { name: 'Chocolate Brown', hex: '#7B3F00', reason: 'Natural depth' },
+                    { name: 'Cinnamon', hex: '#D2691E', reason: 'Warm accent' }
+                ],
+                avoid: [
+                    { name: 'Pastel Colors', hex: '#FFB6C1', reason: 'Washes out' },
+                    { name: 'Neon Yellow', hex: '#FFFF00', reason: 'Too bright' },
+                    { name: 'Ice Blue', hex: '#9FE2FF', reason: 'Clashes with warmth' }
+                ]
+            },
+            'Caramel': {
+                best: [
+                    { name: 'Burnt Orange', hex: '#CC5500', reason: 'Rich, warm saturation' },
+                    { name: 'Deep Teal', hex: '#014D4E', reason: 'Stunning contrast' },
+                    { name: 'Terracotta', hex: '#E2725B', reason: 'Earthy elegance' },
+                    { name: 'Mustard', hex: '#E1AD01', reason: 'Golden warmth' },
+                    { name: 'Plum', hex: '#8E4585', reason: 'Deep, luxurious' }
+                ],
+                good: [
+                    { name: 'Olive', hex: '#808000', reason: 'Natural earth tone' },
+                    { name: 'Warm Taupe', hex: '#A58E7A', reason: 'Neutral base' },
+                    { name: 'Crimson', hex: '#DC143C', reason: 'Rich red accent' }
+                ],
+                avoid: [
+                    { name: 'Pastel Pink', hex: '#FFD1DC', reason: 'Washes out' },
+                    { name: 'Neon Green', hex: '#39FF14', reason: 'Overpowers' },
+                    { name: 'Ice Blue', hex: '#9FE2FF', reason: 'Too cool' }
+                ]
+            },
+            'Amber': {
+                best: [
+                    { name: 'Royal Blue', hex: '#4169E1', reason: 'Striking jewel contrast' },
+                    { name: 'Burgundy', hex: '#800020', reason: 'Rich sophistication' },
+                    { name: 'Emerald', hex: '#50C878', reason: 'Vibrant jewel tone' },
+                    { name: 'Plum', hex: '#8E4585', reason: 'Deep elegance' },
+                    { name: 'Navy', hex: '#000080', reason: 'Classic cool neutral' }
+                ],
+                good: [
+                    { name: 'Fuchsia', hex: '#FF00FF', reason: 'Bold statement' },
+                    { name: 'Charcoal', hex: '#36454F', reason: 'Neutral depth' },
+                    { name: 'Silver', hex: '#C0C0C0', reason: 'Cool metallic accent' }
+                ],
+                avoid: [
+                    { name: 'Orange', hex: '#FFA500', reason: 'Clashes with olive' },
+                    { name: 'Yellow', hex: '#FFFF00', reason: 'Too bright' },
+                    { name: 'Gold', hex: '#D4AF37', reason: 'Warm metallic clashes' }
+                ]
+            },
+            'Espresso': {
+                best: [
+                    { name: 'Royal Blue', hex: '#4169E1', reason: 'Brilliant jewel contrast' },
+                    { name: 'Crimson', hex: '#DC143C', reason: 'Rich, bold statement' },
+                    { name: 'Emerald', hex: '#50C878', reason: 'Vibrant jewel tone' },
+                    { name: 'Plum', hex: '#8E4585', reason: 'Deep, luxurious' },
+                    { name: 'Gold', hex: '#D4AF37', reason: 'Warm, radiant accent' }
+                ],
+                good: [
+                    { name: 'Charcoal', hex: '#36454F', reason: 'Neutral depth' },
+                    { name: 'Navy', hex: '#000080', reason: 'Classic neutral' },
+                    { name: 'Burgundy', hex: '#800020', reason: 'Rich red' }
+                ],
+                avoid: [
+                    { name: 'Pastel Pink', hex: '#FFD1DC', reason: 'Washes out' },
+                    { name: 'Neon Yellow', hex: '#FFFF00', reason: 'Too bright' },
+                    { name: 'Light Grey', hex: '#D3D3D3', reason: 'Creates muddy appearance' }
+                ]
+            },
+            'Ebony': {
+                best: [
+                    { name: 'Royal Blue', hex: '#4169E1', reason: 'Stunning jewel contrast' },
+                    { name: 'Crimson', hex: '#DC143C', reason: 'Rich, vibrant statement' },
+                    { name: 'Emerald', hex: '#50C878', reason: 'Brilliant jewel tone' },
+                    { name: 'Gold', hex: '#D4AF37', reason: 'Luxurious warmth' },
+                    { name: 'Plum', hex: '#8E4585', reason: 'Deep elegance' }
+                ],
+                good: [
+                    { name: 'Silver', hex: '#C0C0C0', reason: 'Cool metallic accent' },
+                    { name: 'Charcoal', hex: '#36454F', reason: 'Neutral depth' },
+                    { name: 'Lavender', hex: '#B2A4D4', reason: 'Soft cool tone' }
+                ],
+                avoid: [
+                    { name: 'Warm Beige', hex: '#F5DEB3', reason: 'Muddies complexion' },
+                    { name: 'Orange', hex: '#FFA500', reason: 'Clashes' },
+                    { name: 'Yellow', hex: '#FFFF00', reason: 'Too warm' }
+                ]
+            }
+        };
+
+        const defaultColors = {
+            best: [
+                { name: 'Warm Neutrals', hex: '#D4A373', reason: 'Complement your complexion' },
+                { name: 'Soft Earth Tones', hex: '#8B7355', reason: 'Natural harmony' },
+                { name: 'Dusty Rose', hex: '#C9A9A6', reason: 'Gentle elegance' },
+                { name: 'Sage Green', hex: '#9CAF88', reason: 'Natural softness' },
+                { name: 'Warm Taupe', hex: '#A58E7A', reason: 'Neutral balance' }
+            ],
+            good: [
+                { name: 'Mauve', hex: '#B784A7', reason: 'Soft cool tone' },
+                { name: 'Dusty Blue', hex: '#6C8B9F', reason: 'Muted depth' },
+                { name: 'Rose', hex: '#D8AFAF', reason: 'Gentle warmth' }
+            ],
+            avoid: [
+                { name: 'Neon Brights', hex: '#FF00FF', reason: 'Overwhelming' },
+                { name: 'Harsh Black', hex: '#000000', reason: 'Too stark' },
+                { name: 'Bright White', hex: '#FFFFFF', reason: 'Too harsh contrast' }
+            ]
+        };
+
+        // ========== CLOTHING DATABASE ==========
+        const clothingDatabase = {
+            'Spring': { 
+                female: ['Floral Print Dresses', 'Linen Blouses', 'Pastel Cardigans', 'Lightweight Scarves', 'Cropped Trousers', 'Silk Tops'],
+                male: ['Linen Button-Down Shirts', 'Pastel Polo Shirts', 'Light Cotton Blazers', 'Chino Pants', 'Cotton Sweaters', 'Light Bomber Jackets']
+            },
+            'Summer': { 
+                female: ['Cotton Sundresses', 'Linen Co-ord Sets', 'Breathable T-Shirts', 'Maxi Dresses', 'Light Cardigans', 'Beach Cover-ups'],
+                male: ['Cotton Polo Shirts', 'Linen Short Sleeve Shirts', 'Bermuda Shorts', 'Lightweight Trousers', 'Breathable Henleys', 'Summer Weight Jackets']
+            },
+            'Autumn': { 
+                female: ['Wool Sweaters', 'Leather Jackets', 'Plaid Skirts', 'Knit Cardigans', 'Corduroy Pants', 'Turtleneck Tops'],
+                male: ['Wool Crewneck Sweaters', 'Leather Jackets', 'Flannel Button-Downs', 'Corduroy Pants', 'Turtleneck Sweaters', 'Classic Blazers']
+            },
+            'Winter': { 
+                female: ['Cashmere Sweaters', 'Wool Coats', 'Turtleneck Dresses', 'Faux Fur Jackets', 'Knit Scarves', 'Wool Trousers'],
+                male: ['Wool Overcoats', 'Cashmere Sweaters', 'Turtleneck Knits', 'Heavy Blazers', 'Wool Scarves', 'Thermal Layer Shirts']
+            }
+        };
+
+        // ========== GLASSES AND HAIRSTYLE DATABASES ==========
+        const glassesDatabase = {
+            'Oval': ['Wayfarer', 'Aviator', 'Round'],
+            'Round': ['Rectangle', 'Square', 'Wayfarer'],
+            'Square': ['Round', 'Aviator', 'Oval'],
+            'Heart': ['Cat-Eye', 'Round', 'Aviator'],
+            'Oblong': ['Oversized', 'Square', 'Wayfarer'],
+            'Diamond': ['Oval', 'Rimless', 'Cat-Eye']
+        };
+
+        const hairstyleDatabase = {
+            'Oval': { female: ['Long Layers', 'Pixie Cut', 'Blunt Bob'], male: ['Textured Crop', 'Side Part', 'Pompadour'] },
+            'Round': { female: ['Long Layers', 'High Ponytail', 'Asymmetrical Bob'], male: ['High Fade', 'Quiff', 'Textured Crop'] },
+            'Square': { female: ['Soft Waves', 'Long Layers', 'Side Bangs'], male: ['Textured Crop', 'Side Part', 'Pompadour'] },
+            'Heart': { female: ['Side Swept Bangs', 'Long Layers', 'Pixie Cut'], male: ['Side Part', 'Textured Crop', 'Quiff'] },
+            'Oblong': { female: ['Blunt Bob', 'Long Layers', 'Side Bangs'], male: ['Textured Crop', 'Side Part', 'Buzz Cut'] },
+            'Diamond': { female: ['Side Swept Bangs', 'Chin-Length Bob', 'Long Layers'], male: ['Side Part', 'Textured Crop', 'Pompadour'] }
+        };
+
+        const femaleTips = [
+            '💄 Choose lipstick shades from your BEST colors list',
+            '🌸 Blush should complement your skin undertone',
+            '✨ Highlighter on cheekbones adds glow',
+            '🧴 Use SPF 50 daily for skin protection',
+            '💧 Double cleanse at night to remove makeup',
+            '🌙 Apply hydrating serum before moisturizer',
+            '🧴 Exfoliate twice a week for smooth skin',
+            '💋 Lip balm keeps lips hydrated'
+        ];
+
+        const maleTips = [
+            '🧴 Use moisturizer with SPF daily for protection',
+            '✂️ Get haircut every 4 weeks for maintained look',
+            '🧼 Use gentle face wash twice daily',
+            '💧 Stay hydrated for healthy skin glow',
+            '🧔 Keep beard well-trimmed and conditioned',
+            '🪒 Shave with the grain to prevent irritation',
+            '💪 Get enough sleep for skin recovery',
+            '🧴 Use lip balm to prevent chapping'
+        ];
+
+        // ========== MAIN ANALYSIS ==========
+        let currentAnalysis = null;
+        let currentImageData = null;
+        let currentOriginalImageSrc = null;
+
+        const uploadZone = document.getElementById('uploadZone');
+        const imageInput = document.getElementById('imageInput');
+        const previewArea = document.getElementById('previewArea');
+        const originalImage = document.getElementById('originalImage');
+        const analyzeBtn = document.getElementById('analyzeBtn');
+        const uploadNewBtn = document.getElementById('uploadNewBtn');
+        const resultsArea = document.getElementById('resultsArea');
+        const progressBar = document.getElementById('progressBar');
+        const progressFill = document.querySelector('.progress-fill');
+        const loadingOverlay = document.getElementById('loadingOverlay');
+        const seasonSelect = document.getElementById('seasonSelect');
+        const genderSelect = document.getElementById('genderSelect');
+
+        function resetUpload() {
+            previewArea.style.display = 'none';
+            uploadZone.style.display = 'block';
+            resultsArea.style.display = 'none';
+            currentImageData = null;
+            imageInput.value = '';
+        }
+
+        uploadZone.addEventListener('click', () => imageInput.click());
+        if (uploadNewBtn) uploadNewBtn.addEventListener('click', resetUpload);
+        
+        imageInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    originalImage.src = ev.target.result;
+                    currentOriginalImageSrc = ev.target.result;
+                    previewArea.style.display = 'block';
+                    uploadZone.style.display = 'none';
+                    resultsArea.style.display = 'none';
+                    currentImageData = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        async function performAnalysis() {
+            const img = new Image();
+            return new Promise((resolve, reject) => {
+                img.onload = async () => {
+                    try {
+                        // First validate face
+                        const validation = await isRealFace(img);
+                        
+                        if (!validation.isValid) {
+                            reject(new Error('NO_FACE_DETECTED'));
+                            return;
+                        }
+                        
+                        const [faceShape, skinTone, hairColor] = await Promise.all([
+                            detectFaceShape(img),
+                            detectPreciseSkinTone(img),
+                            detectHairColor(img)
+                        ]);
+                        
+                        if (faceShape === 'No Face Detected' || skinTone.category === 'No Face Detected') {
+                            reject(new Error('NO_FACE_DETECTED'));
+                            return;
+                        }
+                        
+                        resolve({ faceShape, skinTone, hairColor });
+                    } catch (error) { 
+                        reject(error); 
+                    }
+                };
+                img.onerror = reject;
+                img.src = currentImageData;
+            });
+        }
+
+        function displayResults(analysis, selectedSeason, selectedGender) {
+            const skinCategory = analysis.skinTone.category;
+            const colors = colorDatabase[skinCategory] || defaultColors;
+            const glasses = glassesDatabase[analysis.faceShape] || ['Wayfarer', 'Aviator'];
+            const hairstyles = hairstyleDatabase[analysis.faceShape]?.[selectedGender] || ['Long Layers', 'Pixie Cut'];
+            const clothing = clothingDatabase[selectedSeason]?.[selectedGender] || clothingDatabase['Spring'][selectedGender];
+            const tips = selectedGender === 'female' ? femaleTips : maleTips;
+            
+            currentAnalysis = {
+                faceShape: analysis.faceShape,
+                skinTone: analysis.skinTone,
+                hairColor: analysis.hairColor,
+                season: selectedSeason,
+                colors: colors,
+                glasses: glasses,
+                hairstyles: hairstyles,
+                clothing: clothing,
+                tips: tips,
+                gender: selectedGender,
+                originalImage: currentOriginalImageSrc
+            };
+            
+            document.getElementById('facialFeatures').innerHTML = `
+                <div class="feature-card"><div class="feature-label">Face Shape</div><div class="feature-value">${analysis.faceShape}</div></div>
+                <div class="feature-card"><div class="feature-label">Skin Tone</div><div class="feature-value">${analysis.skinTone.category}</div></div>
+                <div class="feature-card"><div class="feature-label">Undertone</div><div class="feature-value">${analysis.skinTone.undertone}</div></div>
+                <div class="feature-card"><div class="feature-label">Hair Color</div><div class="feature-value">${analysis.hairColor}</div></div>
+            `;
+            
+            document.getElementById('colorRecommendations').innerHTML = `
+                <div class="color-card">
+                    <div class="color-header best-header">✓ BEST COLORS (${colors.best.length})</div>
+                    <div class="color-items">
+                        ${colors.best.map(c => `
+                            <div class="color-item">
+                                <div class="color-swatch" style="background:${c.hex};"></div>
+                                <div class="color-info">
+                                    <div class="color-name">${c.name}</div>
+                                    <div class="color-reason">${c.reason}</div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-header good-header">● GOOD COLORS (${colors.good.length})</div>
+                    <div class="color-items">
+                        ${colors.good.map(c => `
+                            <div class="color-item">
+                                <div class="color-swatch" style="background:${c.hex};"></div>
+                                <div class="color-info">
+                                    <div class="color-name">${c.name}</div>
+                                    <div class="color-reason">${c.reason}</div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-header avoid-header">✗ AVOID COLORS (${colors.avoid.length})</div>
+                    <div class="color-items">
+                        ${colors.avoid.map(c => `
+                            <div class="color-item">
+                                <div class="color-swatch" style="background:${c.hex}; opacity:0.5;"></div>
+                                <div class="color-info">
+                                    <div class="color-name">${c.name}</div>
+                                    <div class="color-reason">${c.reason}</div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('hairstyleList').innerHTML = hairstyles.map(h => `
+                <div class="rec-card">
+                    <img class="rec-image-vertical" src="${imagePaths.hairstyle[h] || 'https://placehold.co/300x400/e8ddd0/8b7355?text=' + encodeURIComponent(h)}" alt="${h}" onerror="this.src='https://placehold.co/300x400/e8ddd0/8b7355?text=${encodeURIComponent(h)}'">
+                    <div class="rec-name">${h}</div>
+                    <div class="rec-desc">Recommended for ${analysis.faceShape} face</div>
+                </div>
+            `).join('');
+            
+            document.getElementById('glassesList').innerHTML = glasses.map(g => `
+                <div class="rec-card">
+                    <img class="rec-image-square" src="${imagePaths.glasses[g] || 'https://placehold.co/300x200/e8ddd0/8b7355?text=' + encodeURIComponent(g)}" alt="${g}" onerror="this.src='https://placehold.co/300x200/e8ddd0/8b7355?text=${encodeURIComponent(g)}'">
+                    <div class="rec-name">${g}</div>
+                    <div class="rec-desc">Perfect for ${analysis.faceShape} face</div>
+                </div>
+            `).join('');
+            
+            document.getElementById('clothingList').innerHTML = clothing.map(c => `
+                <div class="rec-card">
+                    <img class="rec-image-vertical" src="${imagePaths.clothing[c] || 'https://placehold.co/250x350/e8ddd0/8b7355?text=' + encodeURIComponent(c)}" alt="${c}" onerror="this.src='https://placehold.co/250x350/e8ddd0/8b7355?text=${encodeURIComponent(c)}'">
+                    <div class="rec-name">${c.length > 25 ? c.substring(0, 22) + '...' : c}</div>
+                    <div class="rec-desc">Perfect for ${selectedSeason} season</div>
+                </div>
+            `).join('');
+            
+            document.getElementById('tipsTitle').innerHTML = selectedGender === 'female' ? '💄 BEAUTY TIPS' : '🧔 GROOMING TIPS';
+            document.getElementById('tipsList').innerHTML = tips.map(t => `
+                <div class="tip-card">
+                    <div class="tip-icon">${selectedGender === 'female' ? '💄' : '🧴'}</div>
+                    <div class="tip-text">${t}</div>
+                </div>
+            `).join('');
+        }
+        
+        // Scroll Animation
+        const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, observerOptions);
+        
+        analyzeBtn.addEventListener('click', async () => {
+            if (!currentImageData) { alert('Please upload an image first'); return; }
+            
+            loadingOverlay.style.display = 'flex';
+            progressBar.style.display = 'block';
+            progressFill.style.width = '0%';
+            analyzeBtn.disabled = true;
+            
+            let progress = 0;
+            const interval = setInterval(() => { progress += 20; progressFill.style.width = Math.min(progress, 90) + '%'; }, 200);
+            
+            try {
+                const analysis = await performAnalysis();
+                displayResults(analysis, seasonSelect.value, genderSelect.value);
+                resultsArea.style.display = 'block';
+                progressFill.style.width = '100%';
+                
+                document.querySelectorAll('.analysis-section').forEach(section => observer.observe(section));
+                
+                setTimeout(() => {
+                    progressBar.style.display = 'none';
+                    loadingOverlay.style.display = 'none';
+                    document.getElementById('analysis').scrollIntoView({ behavior: 'smooth' });
+                }, 500);
+            } catch (error) {
+                if (error.message === 'NO_FACE_DETECTED') {
+                    alert('❌ No face detected in the image!\n\nPlease upload a clear photo with:\n• A visible face looking forward\n• Good lighting\n• No accessories covering the face');
+                } else {
+                    alert('Analysis failed. Please try another photo with better lighting.');
+                }
+                loadingOverlay.style.display = 'none';
+                progressBar.style.display = 'none';
+            } finally {
+                clearInterval(interval);
+                analyzeBtn.disabled = false;
+            }
+        });
+        
+        // PDF Download Function
+        document.getElementById('downloadBtn').addEventListener('click', () => {
+            if (!currentAnalysis) { alert('Please analyze an image first'); return; }
+            
+            const printWindow = window.open('', '_blank');
+            const uploadedImageSrc = currentAnalysis.originalImage || '';
+            
+            printWindow.document.write(`
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>Facial Harmony AI - Style Analysis Report</title>
+                    <style>
+                        body { font-family: Arial, sans-serif; padding: 40px; max-width: 800px; margin: 0 auto; }
+                        h1 { color: #c17b4c; border-bottom: 3px solid #c17b4c; padding-bottom: 10px; }
+                        h2 { color: #2c241a; margin-top: 25px; border-left: 4px solid #c17b4c; padding-left: 15px; }
+                        .section { background: #fefaf5; border-radius: 15px; padding: 20px; margin-bottom: 20px; }
+                        .color-box { display: inline-block; width: 30px; height: 30px; border-radius: 8px; margin-right: 10px; vertical-align: middle; }
+                        .feature-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
+                        .feature-card { background: white; padding: 12px; border-radius: 12px; text-align: center; }
+                        .tag { display: inline-block; background: white; padding: 5px 15px; border-radius: 20px; margin: 5px; }
+                        .footer { text-align: center; margin-top: 30px; padding: 20px; background: #2c241a; color: #d4c5b5; border-radius: 15px; }
+                        @media print { body { padding: 20px; } .section { break-inside: avoid; } }
+                    </style>
+                </head>
+                <body>
+                    <h1>FACIAL HARMONY AI</h1>
+                    <p style="text-align: center; margin-bottom: 30px;">Personal Style Analysis Report</p>
+                    <p><strong>Generated:</strong> ${new Date().toLocaleString()}</p>
+                    
+                    <div class="section">
+                        <h2>📸 Your Uploaded Photo</h2>
+                        ${uploadedImageSrc ? `<img src="${uploadedImageSrc}" style="max-width: 250px; border-radius: 15px;">` : '<p>No image available</p>'}
+                    </div>
+                    
+                    <div class="section">
+                        <h2>🔬 Facial Analysis Results</h2>
+                        <div class="feature-grid">
+                            <div class="feature-card"><strong>Face Shape</strong><br>${currentAnalysis.faceShape}</div>
+                            <div class="feature-card"><strong>Skin Tone</strong><br>${currentAnalysis.skinTone.category}</div>
+                            <div class="feature-card"><strong>Undertone</strong><br>${currentAnalysis.skinTone.undertone}</div>
+                            <div class="feature-card"><strong>Hair Color</strong><br>${currentAnalysis.hairColor}</div>
+                        </div>
+                    </div>
+                    
+                    <div class="section">
+                        <h2>🎨 Best Colors for ${currentAnalysis.skinTone.category} Skin</h2>
+                        ${currentAnalysis.colors.best.map(c => `<div><div class="color-box" style="background:${c.hex};"></div> <strong>${c.name}</strong> - ${c.reason}</div>`).join('')}
+                    </div>
+                    
+                    <div class="section">
+                        <h2>● Good Colors</h2>
+                        ${currentAnalysis.colors.good.map(c => `<div><div class="color-box" style="background:${c.hex};"></div> ${c.name}</div>`).join('')}
+                    </div>
+                    
+                    <div class="section">
+                        <h2>✗ Colors to Avoid</h2>
+                        ${currentAnalysis.colors.avoid.map(c => `<div><div class="color-box" style="background:${c.hex}; opacity:0.5;"></div> ${c.name}</div>`).join('')}
+                    </div>
+                    
+                    <div class="section">
+                        <h2>💇 Hairstyle Recommendations</h2>
+                        ${currentAnalysis.hairstyles.map(h => `<span class="tag">${h}</span>`).join('')}
+                        <p>Based on your ${currentAnalysis.faceShape} face shape</p>
+                    </div>
+                    
+                    <div class="section">
+                        <h2>👓 Glasses Recommendations</h2>
+                        ${currentAnalysis.glasses.map(g => `<span class="tag">${g}</span>`).join('')}
+                        <p>Perfect for ${currentAnalysis.faceShape} face shape</p>
+                    </div>
+                    
+                    <div class="section">
+                        <h2>👔 Clothing Recommendations (${currentAnalysis.season} Season)</h2>
+                        ${currentAnalysis.clothing.map(c => `<span class="tag">${c}</span>`).join('')}
+                        <p>Based on your selected season</p>
+                    </div>
+                    
+                    <div class="section">
+                        <h2>✨ ${currentAnalysis.gender === 'female' ? 'Beauty Tips' : 'Grooming Tips'}</h2>
+                        <ul>${currentAnalysis.tips.map(t => `<li>${t}</li>`).join('')}</ul>
+                    </div>
+                    
+                    <div class="footer">
+                        <p>FACIAL HARMONY AI - Advanced Personal Style Intelligence</p>
+                        <p>Skin Tone: ${currentAnalysis.skinTone.category} | Season: ${currentAnalysis.season}</p>
+                    </div>
+                    
+                    <script>window.onload = function() { setTimeout(function() { window.print(); }, 500); }<\/script>
+                </body>
+                </html>
+            `);
+            printWindow.document.close();
+        });
+    </script>
+</body>
+</html>
